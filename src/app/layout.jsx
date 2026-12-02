@@ -10,8 +10,14 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import CricChatbot from "@/components/CricChatbot";
 import SiteFooter from "@/components/site-footer";
+import { CRIC4ALL_SITE_URL } from "@/lib/seo";
+
+function absoluteSiteBase() {
+  try { return new URL(CRIC4ALL_SITE_URL).href; } catch { return "https://cric4all.app"; }
+}
 
 export const metadata = {
+  metadataBase: new URL(absoluteSiteBase()),
   title: "Cric4All",
   description: "Cricket scoring, live scores, league management and player statistics.",
   applicationName: "Cric4All",

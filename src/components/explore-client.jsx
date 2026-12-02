@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import "@/app/public-league-wow.css";
-import Cric4AllAd from "@/components/cric4all-ad";
+import RecentPublicResults from "@/components/recent-public-results";
 
 function getInitials(name) {
   return (
@@ -17,7 +17,7 @@ function getInitials(name) {
   );
 }
 
-export default function ExploreClient({ leagues }) {
+export default function ExploreClient({ leagues, recentResults = [] }) {
   const [query, setQuery] = useState("");
 
   const filteredLeagues = useMemo(() => {
@@ -136,9 +136,7 @@ export default function ExploreClient({ leagues }) {
           </p>
         </section>
 
-        {leagues.length > 0 && totalMatches >= 3 ? (
-          <Cric4AllAd placement="explore" />
-        ) : null}
+        <RecentPublicResults results={recentResults} />
 
         <section className="sep-content">
           <div className="sep-section-heading">

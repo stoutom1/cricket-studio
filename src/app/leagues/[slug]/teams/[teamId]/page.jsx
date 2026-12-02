@@ -5,7 +5,7 @@ import "@/app/public-league-wow.css";
 import SeoJsonLd from "@/components/seo-json-ld";
 import {
   absoluteCric4AllUrl,
-  publicPageRobots,
+  publicContentRobots,
 } from "@/lib/seo";
 import { getArchivedPlayerIds, filterArchivedPlayers } from "@/lib/player-roster-archive";
 
@@ -75,9 +75,7 @@ export async function generateMetadata({ params }) {
       canonical,
     },
     robots:
-      publicPageRobots(
-        isPublic
-      ),
+      publicContentRobots(isPublic, false),
     openGraph: {
       title:
         `${team.name} Cricket Team | ${league.name}`,

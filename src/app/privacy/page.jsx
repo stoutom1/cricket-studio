@@ -1,3 +1,7 @@
+import { absoluteCric4AllUrl } from "@/lib/seo";
+
+export const metadata = { title: "Privacy Policy | Cric4All", alternates: { canonical: absoluteCric4AllUrl("/privacy") } };
+
 export default function PrivacyPage() {
   return (
     <main className="privacy-page">
@@ -66,16 +70,18 @@ export default function PrivacyPage() {
 
         <p>
           Cric4All may display advertising on selected public web pages using
-          Google AdSense. We do not place web advertisements inside live
-          scoring controls, TV Mode, account authentication or league
-          administration workflows.
+          Google AdSense. Web advertisements are limited to selected editorial cricket
+          guides when enabled. We do not place web advertisements inside live
+          scoring controls, TV Mode, account authentication, league directories,
+          player profiles, match scorecards or league administration workflows.
         </p>
 
         <p>
           Google and its advertising partners may use cookies, device
           identifiers or similar technologies to deliver, measure and improve
           advertisements. Depending on your location and consent choices, ads
-          may be personalized or non-personalized.
+          may be personalized or non-personalized. Where required, advertising consent
+          and privacy choices must be provided before advertising is enabled.
         </p>
 
         <p>

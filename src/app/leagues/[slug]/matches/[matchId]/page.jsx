@@ -6,7 +6,7 @@ import Link from "next/link";
 import "@/app/public-league-wow.css";
 import SeoJsonLd from "@/components/seo-json-ld";
 import MatchShareButton from "@/components/match-share-button";
-import Cric4AllAd from "@/components/cric4all-ad";
+import { hasSubstantialScorecard } from "@/lib/public-content-quality";
 import {
   buildPublicMatchResult,
 } from "@/lib/public-match-result";
@@ -15,7 +15,7 @@ import {
 } from "@/lib/post-match-experience";
 import {
   absoluteCric4AllUrl,
-  publicPageRobots,
+  publicContentRobots,
   seoDate,
 } from "@/lib/seo";
 
@@ -144,9 +144,7 @@ export async function generateMetadata({ params }) {
       canonical,
     },
     robots:
-      publicPageRobots(
-        isPublic
-      ),
+      publicContentRobots(isPublic, hasSubstantialScorecard(match)),
     openGraph: {
       title:
         `${match.teamA?.name} vs ${match.teamB?.name} | ${league.name}`,
@@ -234,11 +232,6 @@ export default async function PublicMatchPage({ params }) {
 
   const status = match.status || "SCHEDULED";
   const statusClass = getStatusClass(status);
-  const isCompletedMatch = [
-    "COMPLETED",
-    "COMPLETED_LOCKED",
-    "COMPLETED_CORRECTED",
-  ].includes(normalizeStatus(status));
 
   const matchResultText =
     buildPublicMatchResult(
@@ -606,9 +599,6 @@ export default async function PublicMatchPage({ params }) {
           </div>
         </section>
 
-        {isPublic && isCompletedMatch && (match.balls?.length || 0) >= 12 && postMatchExperience ? (
-          <Cric4AllAd placement="match" />
-        ) : null}
 
         {postMatchExperience ? (
           <section

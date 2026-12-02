@@ -23,7 +23,7 @@ import {
 } from "@/lib/surprise-player-identity";
 import {
   absoluteCric4AllUrl,
-  publicPageRobots,
+  publicContentRobots,
 } from "@/lib/seo";
 import "@/app/spectator-player-final.css";
 import "@/app/player-milestones-final.css";
@@ -1277,9 +1277,7 @@ export async function generateMetadata({
       canonical,
     },
     robots:
-      publicPageRobots(
-        isPublic
-      ),
+      publicContentRobots(isPublic, false),
     openGraph: {
       title:
         `${player.name} Cricket Player Profile | Cric4All`,

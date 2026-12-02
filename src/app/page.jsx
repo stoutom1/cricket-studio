@@ -78,6 +78,8 @@ export default function HomePage() {
       <section className="c4-editorial-section">
         <p className="c4-eyebrow">Learn Cric4All</p><h2>Useful cricket resources</h2>
         <div className="c4-resource-grid">
+          <Link href="/guides/scoring-practice"><strong>Practice scoring an over</strong><span>Try a worked scorecard exercise with wides, no-balls and byes.</span></Link>
+          <Link href="/guides/cricket-calculators"><strong>Cricket calculators</strong><span>Check run rate, economy and net run rate without signing in.</span></Link>
           <Link href="/guides"><strong>Cricket knowledge hub</strong><span>Browse practical guides for scoring, NRR, DLS, Super Overs, statistics and match day.</span></Link>
           <Link href="/guides/cricket-scoring"><strong>Cricket scoring guide</strong><span>Understand runs, extras, wickets, overs and the scorer workflow.</span></Link>
           <Link href="/guides/league-management"><strong>League management guide</strong><span>Plan teams, fixtures, roles, public pages and season records.</span></Link>

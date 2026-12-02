@@ -58,3 +58,9 @@ export function seoDate(value) {
     ? undefined
     : date.toISOString();
 }
+
+// Public pages below the discovery threshold remain shareable and crawlable.
+export function publicContentRobots(isPublic, indexable) {
+  if (!isPublic || indexable) return publicPageRobots(isPublic);
+  return { index: false, follow: true, googleBot: { index: false, follow: true } };
+}

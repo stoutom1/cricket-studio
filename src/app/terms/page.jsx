@@ -1,7 +1,9 @@
 import Link from "next/link";
+import { absoluteCric4AllUrl } from "@/lib/seo";
 
 export const metadata = {
   title: "Terms and Conditions | Cric4All",
+  alternates: { canonical: absoluteCric4AllUrl("/terms") },
   description:
     "Terms and conditions for Cric4All, including the Cric4All SMS notification program.",
 };

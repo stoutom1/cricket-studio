@@ -1,6 +1,24 @@
-'use client';
-import {useState} from 'react';
-const ok=v=>v.trim()!==''&&Number.isSafeInteger(Number(v))&&Number(v)>=0;
-const fmt=n=>n.toFixed(2);
-function Field({label,value,set}){return <label style={{display:'grid',gap:6,flex:'1 1 135px',fontWeight:600}}>{label}<input type="number" min="0" step="1" inputMode="numeric" value={value} onChange={e=>set(e.target.value)} style={{width:'100%',padding:12,fontSize:16,borderRadius:8,border:'1px solid #8190a6',background:'transparent',color:'inherit'}}/></label>}
-export default function Calculator(){const [r,sr]=useState('75'),[b,sb]=useState('60'),[rf,srf]=useState('150'),[bf,sbf]=useState('120'),[ra,sra]=useState('130'),[ba,sba]=useState('120');const valid=ok(r)&&ok(b)&&+b>0;const nv=[rf,bf,ra,ba].every(ok)&&+bf>0&&+ba>0;const section={border:'1px solid #8190a655',borderRadius:12,padding:20,margin:'20px 0'};const row={display:'flex',flexWrap:'wrap',gap:12,margin:'12px 0'};const nrr=+rf*6/+bf-+ra*6/+ba;return <section aria-label="Interactive cricket calculators"><div style={section}><h2>Run rate, strike rate and economy</h2><p>Enter runs and legal balls. For bowling economy, enter only runs charged to the bowler.</p><div style={row}><Field label="Runs" value={r} set={sr}/><Field label="Legal balls" value={b} set={sb}/></div>{valid?<div aria-live="polite"><p><strong>Run rate / economy:</strong> {fmt(+r*6/+b)}</p><p><strong>Batting strike rate:</strong> {fmt(+r*100/+b)}</p></div>:<p role="status">Enter nonnegative whole runs and at least one legal ball.</p>}</div><div style={section}><h2>Net run rate (NRR)</h2><p>Enter aggregate totals after applying any competition-specific all-out or shortened-match rules.</p><div style={row}><Field label="Runs scored" value={rf} set={srf}/><Field label="Balls faced" value={bf} set={sbf}/></div><div style={row}><Field label="Runs conceded" value={ra} set={sra}/><Field label="Balls bowled" value={ba} set={sba}/></div>{nv?<div aria-live="polite"><p><strong>Scoring rate:</strong> {fmt(+rf*6/+bf)}</p><p><strong>Conceding rate:</strong> {fmt(+ra*6/+ba)}</p><p><strong>NRR:</strong> {nrr>0?'+':''}{fmt(nrr)}</p></div>:<p role="status">Enter nonnegative whole runs and at least one legal ball for both sides.</p>}</div></section>}
+"use client";
+import { useState } from "react";
+const ok = value => value.trim() !== "" && Number.isSafeInteger(Number(value)) && Number(value) >= 0;
+const fmt = value => value.toFixed(2);
+function Field({ label, value, set }) {
+  return <label style={{ display: "grid", gap: 6, flex: "1 1 135px", fontWeight: 600 }}>{label}
+    <input type="number" min="0" step="1" inputMode="numeric" value={value} onChange={event => set(event.target.value)} style={{ width: "100%", padding: 12, fontSize: 16, borderRadius: 8, border: "1px solid #8190a6", background: "transparent", color: "inherit" }} />
+  </label>;
+}
+export default function Calculator() {
+  const [r, sr] = useState("75"), [b, sb] = useState("60"), [br, sbr] = useState("42"), [bfaced, sbfaced] = useState("30");
+  const [rf, srf] = useState("150"), [bf, sbf] = useState("120"), [ra, sra] = useState("130"), [ba, sba] = useState("120");
+  const valid = ok(r) && ok(b) && +b > 0;
+  const strikeValid = ok(br) && ok(bfaced) && +bfaced > 0;
+  const nv = [rf, bf, ra, ba].every(ok) && +bf > 0 && +ba > 0;
+  const section = { border: "1px solid #8190a655", borderRadius: 12, padding: 20, margin: "20px 0" };
+  const row = { display: "flex", flexWrap: "wrap", gap: 12, margin: "12px 0" };
+  const nrr = +rf * 6 / +bf - +ra * 6 / +ba;
+  return <section aria-label="Interactive cricket calculators">
+    <div style={section}><h2>Run rate and bowling economy</h2><p>Enter team runs and legal deliveries for run rate. For bowling economy, enter only runs charged to the bowler and that bowler's legal deliveries.</p><div style={row}><Field label="Runs" value={r} set={sr} /><Field label="Legal deliveries" value={b} set={sb} /></div>{valid ? <p aria-live="polite"><strong>Run rate / economy:</strong> {fmt(+r * 6 / +b)}</p> : <p role="status">Enter nonnegative whole runs and at least one legal delivery.</p>}</div>
+    <div style={section}><h2>Batting strike rate</h2><p>Use the batter's own runs and balls faced from the scorecard, not the innings legal-ball total.</p><div style={row}><Field label="Batter runs" value={br} set={sbr} /><Field label="Balls faced" value={bfaced} set={sbfaced} /></div>{strikeValid ? <p aria-live="polite"><strong>Strike rate:</strong> {fmt(+br * 100 / +bfaced)}</p> : <p role="status">Enter nonnegative whole runs and at least one ball faced.</p>}</div>
+    <div style={section}><h2>Net run rate (NRR)</h2><p>Enter aggregate totals after applying any competition-specific all-out or shortened-match rules.</p><div style={row}><Field label="Runs scored" value={rf} set={srf} /><Field label="Balls faced" value={bf} set={sbf} /></div><div style={row}><Field label="Runs conceded" value={ra} set={sra} /><Field label="Balls bowled" value={ba} set={sba} /></div>{nv ? <div aria-live="polite"><p><strong>Scoring rate:</strong> {fmt(+rf * 6 / +bf)}</p><p><strong>Conceding rate:</strong> {fmt(+ra * 6 / +ba)}</p><p><strong>NRR:</strong> {nrr > 0 ? "+" : ""}{fmt(nrr)}</p></div> : <p role="status">Enter nonnegative whole runs and at least one legal ball for both sides.</p>}</div>
+  </section>;
+}

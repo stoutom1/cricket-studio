@@ -1,0 +1,37 @@
+// Run from the project root: node --experimental-default-type=module src/scripts/test-public-content.mjs
+import assert from "node:assert/strict";
+import { hasSubstantialScorecard, hasSubstantialLeague } from "../lib/public-content-quality.js";
+import { practiceTotals } from "../lib/scoring-practice.js";
+import { publicContentRobots } from "../lib/seo.js";
+const match = { status: "COMPLETED", _count: { balls: 30 } };
+assert.equal(hasSubstantialScorecard(match), true);
+assert.equal(hasSubstantialScorecard({ ...match, status: "SCHEDULED" }), false);
+assert.equal(hasSubstantialScorecard({ ...match, status: "ABANDONED" }), false);
+assert.equal(hasSubstantialScorecard({ status: "COMPLETED_LOCKED", balls: Array(29) }), false);
+assert.equal(hasSubstantialScorecard({ status: "COMPLETED_CORRECTED", balls: Array(30) }), true);
+assert.equal(hasSubstantialScorecard(null), false);
+assert.equal(hasSubstantialLeague({ _count: { teams: 2 }, matches: [match] }), true);
+assert.equal(hasSubstantialLeague({ _count: { teams: 1 }, matches: [match] }), false);
+assert.equal(hasSubstantialLeague({ _count: { teams: 3 }, matches: [] }), false);
+assert.deepEqual(practiceTotals(), { runs: 14, extras: 3, bowler: 13, legal: 6, a: 5, b: 6 });
+assert.deepEqual(practiceTotals([]), { runs: 0, extras: 0, bowler: 0, legal: 0, a: 0, b: 0 });
+assert.equal(publicContentRobots(false, true).index, false);
+assert.equal(publicContentRobots(true, false).index, false);
+assert.equal(publicContentRobots(true, false).follow, true);
+assert.equal(publicContentRobots(true, true).index, true);
+// Verify the ad gate with isolated module instances and placeholder IDs.
+process.env.NEXT_PUBLIC_GOOGLE_ADSENSE_CLIENT = "ca-pub-123456";
+process.env.NEXT_PUBLIC_ADSENSE_SLOT_GUIDE = "1234";
+delete process.env.NEXT_PUBLIC_ADS_ENABLED;
+delete process.env.NEXT_PUBLIC_ADSENSE_EDITORIAL_REVIEWED;
+let ads = await import("../lib/ads.js?default");
+assert.equal(ads.isAdPlacementConfigured("guide"), false);
+process.env.NEXT_PUBLIC_ADS_ENABLED = "true";
+ads = await import("../lib/ads.js?unreviewed");
+assert.equal(ads.isAdPlacementConfigured("guide"), false);
+process.env.NEXT_PUBLIC_ADSENSE_EDITORIAL_REVIEWED = "true";
+ads = await import("../lib/ads.js?reviewed");
+assert.equal(ads.isAdPlacementConfigured("guide"), true);
+for (const placement of ["explore", "league", "match", "unknown"]) assert.equal(ads.isAdPlacementConfigured(placement), false);
+assert.equal(ads.getAdsTxtPublisherId(), process.env.GOOGLE_ADSENSE_PUBLISHER_ID && /^pub-\d+$/.test(process.env.GOOGLE_ADSENSE_PUBLISHER_ID) ? process.env.GOOGLE_ADSENSE_PUBLISHER_ID : "pub-123456");
+console.log("PASS: public content eligibility, robots, practice totals and advertising gates.");

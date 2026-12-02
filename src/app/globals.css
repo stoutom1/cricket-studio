@@ -78783,3 +78783,26 @@ body:has(.milestone-celebration-overlay)
   .c4-support-home { flex-direction: column; align-items: stretch; gap: 12px; padding: 20px; }
   .c4-support-home-link { width: 100%; }
 }
+
+/* Public editorial resources: scoped to the new training/results sections. */
+.c4-results { margin: 20px 0; padding: 20px; border: 1px solid #334155; border-radius: 16px; background: #101e30; color: #f1f5f9; }
+.c4-results h2 { color: inherit; margin: 0 0 8px; font-size: 1.35rem; }
+.c4-results > p:not(.c4-eyebrow) { color: #cbd5e1; margin: 0 0 16px; }
+.c4-results .c4-eyebrow { color: #93c5fd; }
+.c4-results-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,260px),1fr)); gap: 12px; }
+.c4-result-card { min-width: 0; padding: 16px; border: 1px solid #475569; border-radius: 12px; background: #17283e; overflow-wrap: anywhere; }
+.c4-result-league, .c4-result-link { color: #93c5fd; font-weight: 700; display: inline-block; text-decoration: underline; }
+.c4-result-innings { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; margin: 12px 0; }
+.c4-result-innings span { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.c4-result-outcome { color: #bbf7d0; margin: 12px 0; font-weight: 600; }
+.c4-practice-log { padding-left: 1.5rem; color: #e2e8f0; line-height: 1.8; }
+.c4-practice { padding: 18px; border: 1px solid #475569; border-radius: 14px; margin: 24px 0; background: #17283e; }
+.c4-practice h2 { margin-top: 0; }
+.c4-practice-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+.c4-practice-grid label { display: block; color: #e2e8f0; font-weight: 600; margin-bottom: 6px; }
+.c4-practice-grid input { width: 100%; min-width: 0; padding: 10px; border-radius: 8px; border: 1px solid #64748b; background: #0f172a; color: #f8fafc; font-size: 16px; }
+.c4-practice-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.c4-practice-actions button { background: #1d4ed8; color: #fff; border: 1px solid #60a5fa; border-radius: 8px; padding: 10px 16px; font: inherit; cursor: pointer; }
+.c4-practice-actions button:disabled { opacity: .5; cursor: not-allowed; }
+.c4-practice-feedback { margin-top: 6px !important; font-size: .9rem; }
+@media(max-width: 560px) { .c4-results { padding: 14px; } .c4-practice { padding: 12px; } .c4-practice-grid { grid-template-columns: 1fr; } }

@@ -1,20 +1,6 @@
-/*
- * Cric4All web advertising configuration.
- *
- * Web/PWA monetization uses Google AdSense only on selected public pages.
- * Native iOS/Android apps should use AdMob instead of these web ad units.
- *
- * Required production environment variables:
- *   NEXT_PUBLIC_GOOGLE_ADSENSE_CLIENT=ca-pub-XXXXXXXXXXXXXXXX
- *   NEXT_PUBLIC_ADSENSE_SLOT_EXPLORE=XXXXXXXXXX
- *   NEXT_PUBLIC_ADSENSE_SLOT_LEAGUE=XXXXXXXXXX
- *   NEXT_PUBLIC_ADSENSE_SLOT_MATCH=XXXXXXXXXX
- *
- * Optional master switch:
- *   NEXT_PUBLIC_ADS_ENABLED=true|false
- *
- * When NEXT_PUBLIC_ADS_ENABLED is omitted, ads automatically become eligible
- * when a valid publisher client and the requested slot are configured.
+/* Web ads are opt-in after site approval, owner content review and consent setup.
+ * Only the editorial guide slot is active in this release. Existing publisher
+ * ID and ads.txt configuration remain compatible. Native apps are excluded.
  */
 
 export const GOOGLE_ADSENSE_CLIENT = String(
@@ -22,15 +8,13 @@ export const GOOGLE_ADSENSE_CLIENT = String(
 ).trim();
 
 export const ADS_ENABLED_SETTING = String(
-  process.env.NEXT_PUBLIC_ADS_ENABLED || "auto"
+  process.env.NEXT_PUBLIC_ADS_ENABLED || "false"
 )
   .trim()
   .toLowerCase();
 
 export const ADSENSE_SLOTS = Object.freeze({
-  explore: String(process.env.NEXT_PUBLIC_ADSENSE_SLOT_EXPLORE || "").trim(),
-  league: String(process.env.NEXT_PUBLIC_ADSENSE_SLOT_LEAGUE || "").trim(),
-  match: String(process.env.NEXT_PUBLIC_ADSENSE_SLOT_MATCH || "").trim(),
+  guide: String(process.env.NEXT_PUBLIC_ADSENSE_SLOT_GUIDE || "").trim(),
 });
 
 export function isValidAdSenseClient(value = GOOGLE_ADSENSE_CLIENT) {
@@ -46,11 +30,12 @@ export function getAdSenseSlot(placement) {
 }
 
 export function isAdPlacementConfigured(placement) {
-  if (ADS_ENABLED_SETTING === "false" || ADS_ENABLED_SETTING === "0") {
+  if (ADS_ENABLED_SETTING !== "true" || placement !== "guide") {
     return false;
   }
 
   return (
+    process.env.NEXT_PUBLIC_ADSENSE_EDITORIAL_REVIEWED === "true" &&
     isValidAdSenseClient() &&
     isValidAdSenseSlot(getAdSenseSlot(placement))
   );

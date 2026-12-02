@@ -1,4 +1,5 @@
 import prisma from "@/lib/prisma";
+import { hasSubstantialLeague } from "@/lib/public-content-quality";
 import { notFound } from "next/navigation";
 import PublicLeagueViewClient from "@/components/public-league-view-client";
 import { getServerSession } from "next-auth";
@@ -11,7 +12,7 @@ import {
 import SeoJsonLd from "@/components/seo-json-ld";
 import {
   absoluteCric4AllUrl,
-  publicPageRobots,
+  publicContentRobots,
 } from "@/lib/seo";
 import { getArchivedPlayerIds, filterArchivedPlayers } from "@/lib/player-roster-archive";
 
@@ -31,6 +32,7 @@ export async function generateMetadata({ params }) {
       slug: true,
       visibility: true,
       createdAt: true,
+      matches: { select: { status: true, _count: { select: { balls: true } } } },
       _count: {
         select: {
           teams: true,
@@ -70,9 +72,7 @@ export async function generateMetadata({ params }) {
       canonical,
     },
     robots:
-      publicPageRobots(
-        isPublic
-      ),
+      publicContentRobots(isPublic, hasSubstantialLeague(league)),
     openGraph: {
       title:
         `${league.name} Cricket League | Cric4All`,

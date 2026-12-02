@@ -11,42 +11,25 @@ import {
   isAdPlacementConfigured,
 } from "@/lib/ads";
 
-const BLOCKED_WEB_PATHS = [
-  "/dashboard",
-  "/login",
-  "/register",
-  "/forgot-password",
-  "/reset-password",
-  "/verify-email",
-  "/complete-profile",
-  "/score-now",
-  "/live/",
-];
-
-function isBlockedPath(pathname) {
-  const path = String(pathname || "");
-
-  return BLOCKED_WEB_PATHS.some((blocked) =>
-    blocked.endsWith("/")
-      ? path.startsWith(blocked)
-      : path === blocked || path.startsWith(`${blocked}/`)
-  );
+// Exact allowlist: don't request ads on navigation, scoring, accounts or
+// automatically generated match/roster pages.
+function isAllowedPath(pathname, placement) {
+  return placement === "guide" && pathname === "/guides/cricket-scoring";
 }
 
 export default function Cric4AllAd({
   placement,
   className = "",
-  label = "Sponsored",
 }) {
   const pathname = usePathname();
   const initializedRef = useRef(false);
   const [webEligible, setWebEligible] = useState(false);
 
   const slot = getAdSenseSlot(placement);
-  const configured = isAdPlacementConfigured(placement);
+  const configured = isAdPlacementConfigured(placement) && isAllowedPath(pathname, placement);
 
   useEffect(() => {
-    if (!configured || isBlockedPath(pathname)) {
+    if (!configured) {
       setWebEligible(false);
       return;
     }
@@ -54,14 +37,13 @@ export default function Cric4AllAd({
     try {
       setWebEligible(!getNativeRuntime().native);
     } catch {
-      // If Capacitor runtime detection is unavailable, this is still a web
-      // browser and the public web placement is allowed.
-      setWebEligible(true);
+      // If runtime detection fails, do not request an ad.
+      setWebEligible(false);
     }
   }, [configured, pathname]);
 
   useEffect(() => {
-    if (!webEligible || initializedRef.current) return;
+    if (!configured || !webEligible || initializedRef.current) return;
 
     initializedRef.current = true;
 
@@ -73,7 +55,7 @@ export default function Cric4AllAd({
       // account can prevent rendering. Ads must never break Cric4All content.
       console.debug("Cric4All ad was not rendered.", error);
     }
-  }, [webEligible]);
+  }, [configured, webEligible]);
 
   if (!configured || !webEligible) {
     return null;
@@ -95,7 +77,7 @@ export default function Cric4AllAd({
       />
 
       <div className={styles.frame}>
-        <span className={styles.label}>{label}</span>
+        <span className={styles.label}>Advertisements</span>
         <ins
           className={`adsbygoogle ${styles.ad}`}
           data-ad-client={GOOGLE_ADSENSE_CLIENT}
