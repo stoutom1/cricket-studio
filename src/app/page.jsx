@@ -3,12 +3,12 @@ import GrowthTracker from "@/components/growth-tracker";
 import { absoluteCric4AllUrl } from "@/lib/seo";
 
 export const metadata = {
-  title: "Cric4All | Free Cricket Scoring, League Management & Live Scorecards",
-  description: "Score cricket matches online or offline, manage leagues and teams, handle rain/DLS, share live scorecards, track player stats, and explore community cricket with Cric4All.",
+  title: "Free Live Cricket Scoring App & League Management | Cric4All",
+  description: "Free cricket scoring app for local matches, clubs and leagues. Score ball by ball online or offline, share live scorecards, and track player statistics. No app download required.",
   alternates: { canonical: absoluteCric4AllUrl("/") },
   robots: { index: true, follow: true },
   openGraph: {
-    title: "Cric4All | Cricket Scoring for Clubs, Leagues & Communities",
+    title: "Free Live Cricket Scoring App | Cric4All",
     description: "Live and offline cricket scoring, DLS/rain workflows, public scorecards, league management and player statistics.",
     url: absoluteCric4AllUrl("/"), type: "website", siteName: "Cric4All",
   },
@@ -32,8 +32,8 @@ export default function HomePage() {
         <div className="home-hero-grid">
           <div className="home-left">
             <div className="home-badge">🏏 Cric4All • Score Anywhere</div>
-            <h2>Start scoring a real cricket match in about a minute.</h2>
-            <p>Live and offline scoring, DLS/rain workflows, scorecards, player statistics, league management and spectator sharing from one cricket platform.</p>
+            <h1>Free live cricket scoring app for clubs and local matches</h1>
+            <p className="c4-home-summary">Score ball by ball online or offline, share live scorecards and manage your cricket league.</p>
             <div className="home-actions-lite home-action-grid">
               <Link href="/score-now" className="home-action-card home-primary"><span className="home-action-icon">🏏</span><span className="home-action-label">Score a Match</span></Link>
               <Link href="/login" className="home-action-card home-signin-cta"><span className="home-action-icon">🔐</span><span className="home-action-label">Sign In</span></Link>
@@ -48,6 +48,19 @@ export default function HomePage() {
             <div className="feature-card"><span>🌍</span><h3>Share Live</h3><p>Public spectator links for friends, family and clubs.</p></div>
           </div>
         </div>
+      </section>
+
+      <section className="c4-editorial-section c4-soft-section" aria-labelledby="free-cricket-scoring">
+        <p className="c4-eyebrow">Score your own cricket matches</p>
+        <h2 id="free-cricket-scoring">How to score a cricket match online for free</h2>
+        <p className="c4-lead">Use Cric4All on your phone, tablet or laptop, without installing an app. It is built for community matches, practice games, clubs and leagues rather than a feed of professional international cricket scores.</p>
+        <div className="c4-feature-grid">
+          <article className="c4-content-card"><h3>1. Set up your match</h3><p>Open Score a Match, enter the teams and match details, and sign in or create a free account when prompted to continue.</p></article>
+          <article className="c4-content-card"><h3>2. Score every delivery</h3><p>Select the batters and bowler, then record runs, extras and wickets. Check the scorecard at over breaks and correct mistakes using the scorer controls.</p></article>
+          <article className="c4-content-card"><h3>3. Share live scores</h3><p>Use the spectator link for a shareable match. Completed public matches can contribute to team records and player statistics.</p></article>
+        </div>
+        <div className="c4-article-actions"><Link href="/score-now">Start scoring a match for free</Link><Link href="/explore">View community cricket scorecards</Link><Link href="/guides/scoring-practice">Try a scoring exercise</Link></div>
+        <p className="c4-lead">Scoring works with offline-friendly match workflows when connectivity is unreliable. Spectators need a connection to receive live updates; public calculators and practice exercises can be used without an account. Contributions are voluntary.</p>
       </section>
 
       <section className="c4-support-home" aria-labelledby="support-cric4all-heading">
@@ -81,6 +94,8 @@ export default function HomePage() {
           <Link href="/guides/scoring-practice"><strong>Practice scoring an over</strong><span>Try a worked scorecard exercise with wides, no-balls and byes.</span></Link>
           <Link href="/guides/cricket-calculators"><strong>Cricket calculators</strong><span>Check run rate, economy and net run rate without signing in.</span></Link>
           <Link href="/guides"><strong>Cricket knowledge hub</strong><span>Browse practical guides for scoring, NRR, DLS, Super Overs, statistics and match day.</span></Link>
+          <Link href="/guides/cricket-statistics"><strong>Cricket statistics explained</strong><span>Batting averages, strike rates, bowling economy and worked scorecard examples.</span></Link>
+          <Link href="/guides/cricket-extras"><strong>What are extras in cricket?</strong><span>Five types of extras and their impact on the scorecard.</span></Link>
           <Link href="/guides/cricket-scoring"><strong>Cricket scoring guide</strong><span>Understand runs, extras, wickets, overs and the scorer workflow.</span></Link>
           <Link href="/guides/league-management"><strong>League management guide</strong><span>Plan teams, fixtures, roles, public pages and season records.</span></Link>
           <Link href="/help"><strong>Cric4All help</strong><span>Step-by-step guidance for creating leagues, teams and matches.</span></Link>

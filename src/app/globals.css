@@ -77830,7 +77830,7 @@ body:has(.milestone-celebration-overlay)
   letter-spacing: 0.01em;
 }
 
-.home-left h2 {
+.home-left :is(h1,h2) {
   max-width: 650px;
   margin: 0;
   color: #f8fafc;
@@ -78012,7 +78012,7 @@ body:has(.milestone-celebration-overlay)
     margin-right: auto !important;
   }
 
-  .home-left h2 {
+  .home-left :is(h1,h2) {
     margin-left: auto;
     margin-right: auto;
   }
@@ -78044,7 +78044,7 @@ body:has(.milestone-celebration-overlay)
     border-radius: 19px !important;
   }
 
-  .home-left h2 {
+  .home-left :is(h1,h2) {
     font-size: clamp(27px, 8vw, 36px);
   }
 
@@ -78110,7 +78110,7 @@ body:has(.milestone-celebration-overlay)
 ========================================================= */
 
 /* Desktop / laptop: restrained headline, three slim CTAs in one row. */
-.home-left h2 {
+.home-left :is(h1,h2) {
   max-width: 620px !important;
   font-size: clamp(25px, 2.35vw, 32px) !important;
   line-height: 1.16 !important;
@@ -78191,7 +78191,7 @@ body:has(.milestone-celebration-overlay)
 
 /* Mobile: compact, full-width, easy-to-tap buttons without bulky tiles. */
 @media (max-width: 760px) {
-  .home-left h2 {
+  .home-left :is(h1,h2) {
     max-width: 430px !important;
     font-size: clamp(23px, 6.7vw, 29px) !important;
     line-height: 1.17 !important;
@@ -78232,7 +78232,7 @@ body:has(.milestone-celebration-overlay)
    CRIC4ALL HOME — CLEAN BUTTON CTA FINAL PASS
    Structural CTA simplification + restrained hero heading.
 ========================================================= */
-.home-left h2 {
+.home-left :is(h1,h2) {
   max-width: 560px !important;
   font-size: clamp(22px, 2vw, 28px) !important;
   line-height: 1.2 !important;
@@ -78305,7 +78305,7 @@ body:has(.milestone-celebration-overlay)
 }
 
 @media (max-width: 760px) {
-  .home-left h2 {
+  .home-left :is(h1,h2) {
     max-width: 390px !important;
     font-size: clamp(21px, 6vw, 25px) !important;
     line-height: 1.22 !important;
@@ -78806,3 +78806,14 @@ body:has(.milestone-celebration-overlay)
 .c4-practice-actions button:disabled { opacity: .5; cursor: not-allowed; }
 .c4-practice-feedback { margin-top: 6px !important; font-size: .9rem; }
 @media(max-width: 560px) { .c4-results { padding: 14px; } .c4-practice { padding: 12px; } .c4-practice-grid { grid-template-columns: 1fr; } }
+
+/* Public guide formula cards: scoped, readable at narrow widths. */
+.c4-seo-stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 22px}
+.c4-seo-stat-card{min-width:0;border:1px solid rgba(148,163,184,.3);background:rgba(148,163,184,.07);border-radius:12px;padding:14px;overflow-wrap:anywhere}
+.c4-article .c4-seo-stat-card h3{font-size:1rem;margin:0 0 8px;color:#f8fafc}
+.c4-article .c4-seo-stat-card p{font-size:.95rem;line-height:1.5;margin:0 0 6px}
+.c4-article .c4-seo-stat-card p:last-child{margin-bottom:0}
+.c4-article p a{color:#93c5fd;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:560px){.c4-seo-stat-grid{grid-template-columns:1fr}}
+
+.home-left > p.c4-home-summary{display:block!important;font-size:clamp(14px,1.5vw,16px)!important;line-height:1.5!important;margin:8px 0 0!important}

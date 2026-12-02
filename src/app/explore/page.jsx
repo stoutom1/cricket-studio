@@ -9,10 +9,10 @@ import { authOptions } from "@/lib/auth";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "Explore Public Cricket Leagues | Cric4All",
+  title: "Community Cricket Live Scores & Match Scorecards | Cric4All",
   alternates: { canonical: absoluteCric4AllUrl("/explore") },
   description:
-    "Discover public cricket leagues, teams, matches, and live scoreboards on Cric4All.",
+    "Explore community cricket live scores, completed match scorecards, public leagues, teams and player statistics. Follow local cricket matches on Cric4All.",
 };
 
 export default async function ExplorePage() {
