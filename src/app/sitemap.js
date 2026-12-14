@@ -4,7 +4,7 @@ import { hasSubstantialScorecard, hasSubstantialLeague } from "@/lib/public-cont
 
 export const dynamic = "force-dynamic";
 
-const PUBLIC_PAGES = ["/", "/explore", "/about", "/help", "/guides",
+const PUBLIC_PAGES = ["/", "/cricket-scoring-app", "/live-cricket-scores", "/explore", "/about", "/help", "/guides",
   "/guides/cricket-scoring", "/guides/cricket-calculators", "/guides/scoring-practice",
   "/guides/league-management", "/guides/cricket-extras", "/guides/net-run-rate",
   "/guides/rain-dls", "/guides/super-over", "/guides/cricket-statistics",

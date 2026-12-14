@@ -1,3 +1,4 @@
+import Link from "next/link";
 import prisma from "@/lib/prisma";
 import { absoluteCric4AllUrl } from "@/lib/seo";
 import { COMPLETED_PUBLIC_STATUSES, hasSubstantialScorecard } from "@/lib/public-content-quality";
@@ -83,5 +84,5 @@ const leaguesWithFollow = leagues.map((league) => ({
   } catch (error) {
     console.error("[PUBLIC_RECENT_RESULTS_FAILED]", error);
   }
-  return <ExploreClient leagues={leaguesWithFollow} recentResults={recentResults} />;
+  return <><div className="c4-editorial-section" style={{paddingBlock:12,marginTop:8}}><Link className="c4-text-link" href="/live-cricket-scores">View community live cricket scores →</Link></div><ExploreClient leagues={leaguesWithFollow} recentResults={recentResults} /></>;
 }

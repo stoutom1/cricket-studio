@@ -42,6 +42,7 @@ export default function HomePage() {
             </div>
             <div className="home-trust-row"><span>⚡ Quick setup</span><span>📴 Offline capable</span><span>🌧 Rain / DLS</span><span>🔗 Share live</span></div>
             <a href="#training-video" className="c4-text-link">▶ Watch the training video</a>
+            <div className="c4-article-actions" style={{marginTop:12,paddingTop:0,borderTop:0}}><Link href="/cricket-scoring-app">Live &amp; offline scoring walkthrough</Link><Link href="/live-cricket-scores">Community live cricket scores</Link></div>
             <p className="c4-home-note">No app install required to get started. Create the match first, then Cric4All opens the normal scorer workflow.</p>
           </div>
           <div className="home-right">

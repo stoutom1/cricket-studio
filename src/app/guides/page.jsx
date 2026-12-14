@@ -13,6 +13,7 @@ export default function GuidesPage() {
     <h1>Practical cricket guides for scorers, players and league organizers</h1>
     <p className="c4-article-intro">These guides explain the cricket concepts that sit behind Cric4All's scoring and league workflows. They are written for community cricket: clear enough for a new scorer, but detailed enough to be useful when a match creates an unusual situation.</p>
     <div className="c4-guide-grid">
+          <Link className="c4-guide-card" href="/cricket-scoring-app"><h2>Live and Offline Scoring App</h2><p>Actual app screens, match setup and offline match-day guidance.</p><span>See the walkthrough →</span></Link>
           <Link className="c4-guide-card" href="/guides/scoring-practice"><h2>Scoring Practice</h2><p>Work through a fictional over, check your totals and reconcile a scorecard.</p><span>Practice scoring →</span></Link>
           <Link className="c4-guide-card" href="/guides/cricket-calculators"><h2>Free Cricket Calculators</h2><p>Interactive batting average, strike rate, bowling average, economy, run rate and NRR tools.</p><span>Use calculators →</span></Link>
           <Link className="c4-guide-card" href="/guides/cricket-scoring"><h2>Cricket Scoring Guide</h2><p>Runs, extras, wickets, legal deliveries and scorer checks.</p><span>Read guide →</span></Link>

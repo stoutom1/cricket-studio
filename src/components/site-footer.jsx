@@ -9,6 +9,8 @@ export default function SiteFooter() {
         <Link href="/about">About</Link>
         <Link href="/support">Support Us</Link>
         <Link href="/explore">Explore</Link>
+        <Link href="/cricket-scoring-app">Cricket Scoring App</Link>
+        <Link href="/live-cricket-scores">Community Live Scores</Link>
         <Link href="/guides">Cricket Guides</Link>
         <Link href="/guides/cricket-scoring">Scoring Guide</Link>
         <Link href="/guides/league-management">League Guide</Link>
