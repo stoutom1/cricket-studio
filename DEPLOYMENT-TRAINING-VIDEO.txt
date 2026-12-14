@@ -1,0 +1,9 @@
+Cric4All homepage training video — deployment
+
+1. Back up your current project and extract this ZIP to a temporary folder.
+2. Replace your project's src folder with the included src folder (based on src(20261214-053936).zip).
+3. Copy public/tutorials/ into the existing project-root public/ directory. MERGE the public folder; do not replace it or delete other public assets. The MP4 and poster must be under public/tutorials, not src/app/public.
+4. Commit both src and public/tutorials and deploy normally on Vercel. No database migration or environment variable is needed. Ensure your Git ignore rules do not exclude the MP4.
+5. Test https://cric4all.app/ and https://cric4all.com/ logged out and logged in. Click Watch the training video. Play, pause, seek and enter fullscreen on mobile and desktop. Confirm the MP4 opens directly at /tutorials/cric4all-training-v3.mp4 and the poster loads. Verify initial homepage load does not fetch the full MP4 before playback. Test existing sign in and scoring buttons.
+
+The approved V3 video is 404 seconds, H.264 1920x1080, without audio, with burned-in English instructions. It has been remuxed for progressive playback, without re-encoding. Static media is served by your host and counts toward bandwidth. A production build and browser playback test were not possible from the src-only upload.

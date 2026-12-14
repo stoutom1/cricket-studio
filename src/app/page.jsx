@@ -1,4 +1,5 @@
 import Link from "next/link";
+import HomeTrainingVideo from "@/components/home-training-video";
 import GrowthTracker from "@/components/growth-tracker";
 import { absoluteCric4AllUrl } from "@/lib/seo";
 
@@ -40,6 +41,7 @@ export default function HomePage() {
               <Link href="/dashboard" className="home-action-card home-dashboard-cta"><span className="home-action-icon">📊</span><span className="home-action-label">Open Dashboard</span></Link>
             </div>
             <div className="home-trust-row"><span>⚡ Quick setup</span><span>📴 Offline capable</span><span>🌧 Rain / DLS</span><span>🔗 Share live</span></div>
+            <a href="#training-video" className="c4-text-link">▶ Watch the training video</a>
             <p className="c4-home-note">No app install required to get started. Create the match first, then Cric4All opens the normal scorer workflow.</p>
           </div>
           <div className="home-right">
@@ -49,6 +51,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <HomeTrainingVideo />
 
       <section className="c4-editorial-section c4-soft-section" aria-labelledby="free-cricket-scoring">
         <p className="c4-eyebrow">Score your own cricket matches</p>
